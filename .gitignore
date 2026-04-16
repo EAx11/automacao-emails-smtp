@@ -1,0 +1,35 @@
+# ==========================================
+# AMBIENTES VIRTUAIS
+# ==========================================
+venv/
+env/
+
+# ==========================================
+# CACHE E ARQUIVOS COMPILADOS DO PYTHON
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==========================================
+# DADOS E RESULTADOS - FASE ATUAL: Limpeza e padronização de arquivos excell
+# ==========================================
+# Ignora tudo o que for gerado na pasta de saída
+dados/saida/*
+
+# Ignora tudo na pasta de entrada...
+dados/entrada/*
+# N ignora a planilha fictícia que usei no teste (para  quem pegar código no github testar)
+!dados/entrada/contatos_teste.xlsx
+
+# ==========================================
+# SEGURANÇA BÁSICA
+# ==========================================
+.env
+
+# ==========================================
+# ARQUIVOS DE SISTEMA OPERACIONAL E IDE
+# ==========================================
+.vscode/
+.DS_Store
+Thumbs.db
