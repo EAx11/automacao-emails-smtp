@@ -33,3 +33,10 @@ dados/entrada/*
 .vscode/
 .DS_Store
 Thumbs.db
+
+
+# ==========================================
+# ESTADO E LOGS
+# ==========================================
+estado/*.json
+logs/*.txt
