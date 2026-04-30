@@ -24,14 +24,14 @@ def processar_e_validar_base(df: pd.DataFrame) -> dict:
     df['Nome'] = df['Nome'].apply(limpar_espacos)
     df['Email'] = df['Email'].apply(limpar_espacos)
     
-    # Remove linhas onde Nome ou Email ficaram vazios após a limpeza
+    ## Remove linhas onde Nome ou Email ficaram vazios após a limpeza
     df = df.dropna(subset=['Nome', 'Email'])
     df = df[(df['Nome'] != "") & (df['Email'] != "")]
     
-    # Apaga duplicatas de e-mail
+    ##Apaga duplicatas de e-mail
     df = df.drop_duplicates(subset=['Email'])
 
-    # Separa válidos de inválidos
+    ##Separa válidos de inválidos
     mascara_validos = df['Email'].apply(Email_eh_valido)
     df_validos = df[mascara_validos].copy()
     df_erros = df[~mascara_validos].copy()

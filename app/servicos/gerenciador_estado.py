@@ -38,6 +38,8 @@ def carregar_estado(assunto_campanha: str) -> dict:
                 estado_novo = inicializar_estado(assunto_campanha)
                 salvar_estado(estado_novo)
                 return estado_novo
+            
+            estado_atual["falhas"] = [] ##Pra não influenciar saída da próxima execução
                 
             return estado_atual
     except json.JSONDecodeError:
@@ -54,7 +56,7 @@ def salvar_estado(estado: dict):
         json.dump(estado, f, indent=4, ensure_ascii=False)
 
 def finalizar_campanha(estado: dict):
-    """Gera o log em .txt e eXclói o JSON para não acumular lixo ;-;"""
+    """Gera o log em .txt e mantém o JSON para conferência se houver falhas."""
     os.makedirs(os.path.dirname(CAMINHO_ARQUIVO_LOG), exist_ok=True)
     
     data_hora = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
@@ -63,15 +65,17 @@ def finalizar_campanha(estado: dict):
     falhas = len(estado.get("falhas", []))
     total = sucessos + falhas
     
-    ##Construção log
     linha_log = f"[{data_hora}] Campanha: '{assunto}' | Total processado: {total} | Sucessos: {sucessos} | Falhas: {falhas}\n"
     
-    ##Persistencia de log em um txt
     with open(CAMINHO_ARQUIVO_LOG, 'a', encoding='utf-8') as f:
         f.write(linha_log)
         
-    ##exclui json que já não é útil
-    if os.path.exists(CAMINHO_ARQUIVO_ESTADO):
-        os.remove(CAMINHO_ARQUIVO_ESTADO)
-        
-    print(f"\n[OK] Campanha finalizada! Resumo salvo em 'logs/historico_envios.txt'")
+    ##Se não houveram falhas json eh deletado. 
+    if falhas == 0:
+        if os.path.exists(CAMINHO_ARQUIVO_ESTADO):
+            os.remove(CAMINHO_ARQUIVO_ESTADO)
+            print(f"\n[OK] Campanha concluída com 100% de sucesso. JSON removido.")
+    else:
+        print(f"\n[AVISO] Campanha finalizada com {falhas} falhas. O arquivo JSON foi mantido para reprocessamento.")
+    
+    print(f"[OK] Resumo salvo em 'logs/historico_envios.txt'")

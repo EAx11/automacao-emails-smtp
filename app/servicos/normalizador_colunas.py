@@ -1,11 +1,11 @@
 import pandas as pd
 
-VARIACOES_NOME = ['nome', 'Nome', 'NOME' ]
-VARIACOES_EMAIL = ['email', 'Email', 'e-mail', 'E-mail']
+VARIACOES_NOME = ['nome', 'Nome', 'NOME', 'Nome do Profissional', 'Nome Completo', 'nome completo' ]
+VARIACOES_EMAIL = ['email', 'Email', 'e-mail', 'E-mail', 'E-MAIL']
 
 def padronizar_colunas(df: pd.DataFrame) -> pd.DataFrame:
     
-    """Renomeia as colunas do DataFrame para o padrão adequado ('nome', 'email')"""
+   ##Renomeia as colunas do DataFrame para o padrão adequado ('nome', 'email')#
     colunas_atuais = {coluna: coluna.strip().lower() for coluna in df.columns}
     novo_mapeamento = {}
 
