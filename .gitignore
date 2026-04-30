@@ -16,11 +16,14 @@ __pycache__/
 # ==========================================
 # Ignora tudo o que for gerado na pasta de saída
 dados/saida/*
+# Pra subir a arvore de diretorios pro github
+!dados/saida/.gitkeep 
 
 # Ignora tudo na pasta de entrada...
 dados/entrada/*
 # N ignora a planilha fictícia que usei no teste (para  quem pegar código no github testar)
 !dados/entrada/contatos_teste.xlsx
+!dados/entrada/.gitkeep
 
 # ==========================================
 # SEGURANÇA BÁSICA
